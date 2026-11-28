@@ -21,8 +21,22 @@ describe('DurationUtils', () => {
     });
 
     // Impossible calendar dates roll over in V8 instead of failing - NV-9074
-    it.skip('should reject invalid dates with correct format', () => {
+    it('should reject invalid dates with correct format', () => {
       expect(DurationUtils.isISO8601('2025-02-30T12:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-02-29T12:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-04-31T12:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-01-32T12:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-13-01T12:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-01-01T25:00:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-01-01T12:60:00Z')).toBe(false);
+      expect(DurationUtils.isISO8601('2025-01-01T12:00:60Z')).toBe(false);
+    });
+
+    it('should accept real calendar dates including leap days', () => {
+      expect(DurationUtils.isISO8601('2024-02-29T12:00:00Z')).toBe(true);
+      expect(DurationUtils.isISO8601('2025-02-28T12:00:00Z')).toBe(true);
+      expect(DurationUtils.isISO8601('2025-01-31T23:59:59Z')).toBe(true);
+      expect(DurationUtils.isISO8601('2025-04-30T12:00:00Z')).toBe(true);
     });
   });
 
